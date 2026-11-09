@@ -1,0 +1,20 @@
+# Environnement virtuel Python
+.venv/
+venv/
+ENV/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Airflow
+airflow/
+*.log
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Données brutes (suivies par DVC)
+# data/raw/clients.csv sera ignoré automatiquement par DVC
