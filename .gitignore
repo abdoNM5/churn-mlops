@@ -11,6 +11,8 @@ __pycache__/
 # Airflow
 airflow/
 *.log
+dags/__pycache__/
+data/staging/
 
 # MLflow
 mlruns/

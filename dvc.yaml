@@ -1,0 +1,8 @@
+stages:
+  prepare:
+    cmd: python src/pipeline.py --input data/raw/clients.csv --output data/clean/clients_clean.csv
+    deps:
+      - data/raw/clients.csv
+      - src/pipeline.py
+    outs:
+      - data/clean/clients_clean.csv
