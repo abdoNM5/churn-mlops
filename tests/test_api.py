@@ -9,7 +9,7 @@ client = TestClient(app)
 def test_health():
     """Vérifie que GET /health répond 200 et indique que le modèle est chargé."""
     response = client.get("/health")
-    assert response.status_code == 500
+    assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
     assert body["modele_charge"] is True
@@ -28,7 +28,7 @@ def test_predict_probabilite_valide():
         "nb_appels_service_client": 1,
     }
     response = client.post("/predict", json=payload)
-    assert response.status_code == 500
+    assert response.status_code == 200
     body = response.json()
     assert 0.0 <= body["probabilite"] <= 1.0
     assert body["classe"] in (0, 1)
@@ -47,7 +47,7 @@ def test_predict_client_a_risque():
         "nb_appels_service_client": 5,
     }
     response = client.post("/predict", json=payload)
-    assert response.status_code == 500
+    assert response.status_code == 200
     body = response.json()
     assert body["classe"] == 1
     assert body["probabilite"] >= 0.5
@@ -91,7 +91,7 @@ def test_predict_batch():
         },
     ]
     response = client.post("/predict_batch", json=payload)
-    assert response.status_code == 500
+    assert response.status_code == 200
     body = response.json()
     assert len(body) == 2
     assert body[0]["classe"] == 1
