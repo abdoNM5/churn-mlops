@@ -108,7 +108,10 @@ jobs:
         run: |
           airflow db migrate
           python -c "
-          from airflow.models import DagBag
+          try:
+              from airflow.dag_processing.dagbag import DagBag
+          except ImportError:
+              from airflow.models import DagBag
           dagbag = DagBag(dag_folder='dags', include_examples=False)
           print('DAGs trouvés :', list(dagbag.dags.keys()))
           assert len(dagbag.import_errors) == 0, f'Erreurs de chargement DAG : {dagbag.import_errors}'
