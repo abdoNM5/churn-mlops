@@ -112,7 +112,7 @@ jobs:
               from airflow.dag_processing.dagbag import DagBag
           except ImportError:
               from airflow.models import DagBag
-          dagbag = DagBag(dag_folder='dags', include_examples=False)
+          dagbag = DagBag(dag_folder='dags')
           print('DAGs trouvés :', list(dagbag.dags.keys()))
           assert len(dagbag.import_errors) == 0, f'Erreurs de chargement DAG : {dagbag.import_errors}'
           assert len(dagbag.dags) >= 2, 'Nombre insuffisant de DAGs chargés'
